@@ -1,0 +1,122 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{Multiple Unitary Prime Factors in Products of Consecutive Integers via the $abc$ Conjecture}
+\author{C Liu}
+\date{December 31, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For positive integers $m, n \ge 1$, set $N(m,n) = \prod_{j=1}^{n}(m+j)$. Using the explicit $abc$ theorem proved in~\cite{OpenAI26}, we prove Erd\H{o}s's conjecture~\cite{Er82} that for every fixed $k \in \mathbb{N}$ there exists $n_0(k) \in \mathbb{N}$ such that for all $n \ge n_0(k)$ and all $m \ge 1$, at least $k$ distinct primes $p$ satisfy $p \mid N(m,n)$ and $p^2 \nmid N(m,n)$.
+\end{abstract}
+
+\maketitle
+
+\section{Statement and Main Result}
+
+For positive integers $m, n \ge 1$, define
+\[
+N(m,n) = \prod_{j=1}^{n} (m+j).
+\]
+For a prime $p$, write $p \parallel N(m,n)$ if $p \mid N(m,n)$ and $p^2 \nmid N(m,n)$. Let $\rad(x) = \prod_{p \mid x} p$ denote the radical of a positive integer $x$.
+
+In~\cite{Er82} (strengthening the Erd\H{o}s--Selfridge problem~\cite{ES75} on powerful products of consecutive integers), Erd\H{o}s conjectured the following.
+
+\begin{theorem}\label{thm:main}
+For every fixed $k \in \mathbb{N}$, there exists $n_0(k) \in \mathbb{N}$ such that for all $n \ge n_0(k)$ and every positive integer $m \ge 1$, there exist at least $k$ distinct primes $p$ satisfying $p \parallel N(m,n)$.
+\end{theorem}
+
+\begin{remark}
+In~\cite{Er82}, the product is written as $m(m+1)\cdots(m+n)$. Since Theorem~\ref{thm:main} holds uniformly for all $m \ge 1$ and all sufficiently large $n$, the two formulations are equivalent up to shifting $m$ and $n$ by $1$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}
+If $k = 0$ the statement is trivial; assume $k \ge 1$. By the $abc$ theorem~\cite[Theorem]{OpenAI26} applied with $\varepsilon = \frac{1}{100}$, there exists an absolute constant $K > 0$ such that every triple of positive integers $(a,b,c)$ with $a+b=c$ and $\gcd(a,b,c)=1$ satisfies
+\begin{equation}\label{eq:abc}
+c \le K \rad(abc)^{\frac{101}{100}}.
+\end{equation}
+
+Suppose for contradiction that for some sufficiently large $n \ge 12$ and some $m \ge 1$, at most $k - 1$ primes $p$ satisfy $p \parallel N(m,n)$. For each $j \in \{1,\dots,n\}$, write $m+j = A_j B_j$, where every prime factor of $A_j$ is $\le n$ and every prime factor of $B_j$ is $> n$. Since any prime $p > n$ divides at most one of $m+1,\dots,m+n$, we have $p \parallel N(m,n)$ ($p > n$) if and only if $p \parallel B_j$ for a unique $j$.
+
+From $\{1,\dots,n\}$, remove one index $j_p$ maximizing $v_p(m+j)$ for each prime $p \le n$, and remove all indices $j$ for which some prime $p > n$ satisfies $p \parallel B_j$ (at most $k-1$ indices). Let $J$ be the remaining index set. By Chebyshev's bound $\pi(n) = O(n/\ln n)$, for $n$ sufficiently large (depending on $k$) we have $\pi(n) + k - 1 \le \frac{2n}{\ln n} \le \frac{n}{100}$, so
+\[
+|J| \ge n - \frac{2n}{\ln n} \ge \frac{99}{100}n.
+\]
+
+For each $j \in J$, $B_j$ has no prime factor $p > n$ with $p \parallel B_j$, so $B_j$ is powerful and $\rad(B_j) \le \sqrt{B_j}$, giving
+\begin{equation}\label{eq:rad}
+\rad(m+j) = \rad(A_j)\rad(B_j) \le A_j\sqrt{B_j} = \sqrt{A_j}\sqrt{m+j}.
+\end{equation}
+For any prime $p \le n$ and $t \ge 1$, the interval $(m,m+n]$ contains at most $\lfloor n/p^t\rfloor + 1$ multiples of $p^t$; if at least one exists, then $p^t \mid (m+j_p)$. Since $j_p \notin J$, summing over $t \ge 1$ yields $\sum_{j\in J} v_p(m+j) \le \sum_{t\ge 1} \lfloor n/p^t \rfloor = v_p(n!)$. Hence $\prod_{j\in J} A_j \mid n!$, and therefore
+\begin{equation}\label{eq:Aj}
+\sum_{j \in J} \ln A_j \le \ln(n!) \le n \ln n.
+\end{equation}
+
+Since $n \ge 12$, we have $10n < n^2 - n < n^{33/10}$. We consider four cases covering all $m \ge 1$.
+
+\medskip
+\noindent\textbf{Case 1: $1 \le m \le 10n$.}
+The interval $I = \big(\max\big(m, \frac{m+n}{2}\big), m+n\big]$ has length $\min\big(n, \frac{m+n}{2}\big) \ge \frac{n}{2} \ge \frac{1}{22}(m+n)$ (since $m+n \le 11n$). By the prime number theorem, for $n$ sufficiently large, $I$ contains at least $k$ primes. Every prime $p \in I$ satisfies $m < p \le m+n < 2p$, so $p$ is the unique multiple of $p$ in $(m,m+n]$ and $p \parallel N(m,n)$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 2: $10n < m < n^2 - n$.}
+For $j \in J$, $m+j \le m+n < n^2$. Since every prime $p > n$ has $p^2 > n^2 > m+j$ and $B_j$ is $n$-rough and powerful, we have $B_j = 1$ and $A_j = m+j > 10n$. By $|J| \ge n - \frac{2n}{\ln n}$ and Stirling's bound $n! \le e\sqrt{n}\big(\frac{n}{e}\big)^n$,
+\[
+n! \ge \prod_{j \in J} A_j > (10n)^{n - \frac{2n}{\ln n}} = n^n \left(\frac{10}{e^2}\right)^n 10^{-\frac{2n}{\ln n}}.
+\]
+Since $\frac{10}{e^2} > 1 > \frac{1}{e}$, the right-hand side exceeds $e\sqrt{n}\big(\frac{n}{e}\big)^n$ for sufficiently large $n$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 3: $m > n^{\frac{33}{10}}$.}
+Let $J_3 = \{j \in \{2,\dots,n-1\} : j-1, j, j+1 \in J\}$. Since $|\{1,\dots,n\}\setminus J| \le \frac{n}{100}$, for $n \ge 200$ we have $|J_3| \ge n - 2 - \frac{3n}{100} \ge \frac{24}{25}n$. Each $j \in J$ lies in at most $3$ triples $\{j'-1,j',j'+1\}$ ($j' \in J_3$), so by~\eqref{eq:Aj}, $\sum_{j \in J_3} \ln(A_{j-1}A_j A_{j+1}) \le 3n\ln n$. Thus some $j \in J_3$ satisfies $A_{j-1}A_j A_{j+1} \le n^{\frac{25}{8}}$.
+
+Applying~\eqref{eq:abc} to $a = 1$, $b = (m+j-1)(m+j+1)$, $c = (m+j)^2$ and using~\eqref{eq:rad} together with $m+n < 2m$ (for $n \ge 200$), we obtain
+\[
+\rad(abc) = \rad\big((m+j-1)(m+j)(m+j+1)\big) \le n^{\frac{25}{16}}(2m)^{\frac{3}{2}},
+\]
+and hence
+\[
+m^2 < (m+j)^2 \le K\big(n^{\frac{25}{16}}(2m)^{\frac{3}{2}}\big)^{\frac{101}{100}} = K \cdot 2^{\frac{303}{200}} n^{\frac{101}{64}} m^{\frac{303}{200}}.
+\]
+This yields $m \le \big(K \cdot 2^{\frac{303}{200}}\big)^{\frac{200}{97}} n^{\frac{2525}{776}}$. Since $\frac{2525}{776} < \frac{33}{10}$, this contradicts $m > n^{\frac{33}{10}}$ for $n$ sufficiently large.
+
+\medskip
+\noindent\textbf{Case 4: $n^2 - n \le m \le n^{\frac{33}{10}}$.}
+Let $J'' = \{j \in J : A_j \le \frac{9}{10}n^2\}$. By~\eqref{eq:Aj}, at most $\frac{n\ln n}{\ln(9/10)+2\ln n} \le \frac{51}{100}n$ indices $j \in J$ satisfy $A_j > \frac{9}{10}n^2$ (for large $n$), so $|J''| \ge \frac{12}{25}n$. For $n \ge 11$ and $j \in J''$, $A_j \le \frac{9}{10}n^2 < m+j$, so $B_j > 1$, meaning $m+j$ is divisible by $p^2$ for some prime $p > n$.
+
+Let $N_{\mathrm{bad}}$ count integers $x \in (m, m+n]$ divisible by $p^2$ for some prime $p > n$, so $|J''| \le N_{\mathrm{bad}}$. Writing $x = r d^2$ with integer $d > n$ (which only increases the count), we have $1 \le r < \frac{m+n}{n^2} \le \frac{2m}{n^2}$. For fixed $1 \le r \le m^{\frac{1}{5}}$, $(d+1)^2 r - d^2 r > 2rd > 2n$, giving at most one $d > n$ per $r$, hence a total contribution $\le m^{\frac{1}{5}} \le n^{\frac{33}{50}}$.
+
+If $\frac{2m}{n^2} > m^{\frac{1}{5}}$, cover $(m^{\frac{1}{5}}, \frac{2m}{n^2}]$ by $O(\ln n)$ truncated dyadic intervals $I_R = [R, \min(2R, \frac{2m}{n^2})]$ with $m^{\frac{1}{5}} \le R \le \frac{2m}{n^2}$. Let $\{u\} = u - \lfloor u \rfloor \in [0,1)$, $f(r) = -\sqrt{\frac{m}{r}}$, and $\delta_R = \frac{n}{2\sqrt{Rm}}$. Since $r \ge R \ge m^{\frac{1}{5}} \ge (n^2-n)^{\frac{1}{5}}$, for large $n$ we have
+\[
+0 < \sqrt{\frac{m+n}{r}} - \sqrt{\frac{m}{r}} < \delta_R < \frac{1}{2},
+\]
+so $r d^2 \in (m, m+n]$ implies $\{f(r)\} \in (0, \delta_R]$. On $I_R$, $|f''(r)| = \frac{3m^{1/2}}{4r^{5/2}} \asymp \lambda := \frac{m^{1/2}}{R^{5/2}} \le 1$. Taking $H = \lfloor \lambda^{-\frac{1}{3}} \rfloor \ge 1$ (so $h\lambda \le \lambda^{\frac{2}{3}} \le 1$ for $1 \le h \le H$), the Erd\H{o}s--Tur\'an inequality and van der Corput's second-derivative bound give at most
+\[
+\ll R\delta_R + \frac{R}{H} + \sum_{h=1}^{H} \frac{1}{h}\Big(R(h\lambda)^{\frac{1}{2}} + (h\lambda)^{-\frac{1}{2}}\Big) \ll R\delta_R + R\lambda^{\frac{1}{3}} + \lambda^{-\frac{1}{2}}
+\]
+solutions in $I_R$. Using $R \le \frac{2m}{n^2}$ and $m \le n^{\frac{33}{10}}$, we have $R\delta_R \le \frac{\sqrt{2}}{2}$, $R\lambda^{\frac{1}{3}} = m^{\frac{1}{6}}R^{\frac{1}{6}} \ll n^{\frac{23}{30}}$, and $\lambda^{-\frac{1}{2}} = R^{\frac{5}{4}}m^{-\frac{1}{4}} \ll n^{\frac{4}{5}}$. Summing over all $O(\ln n)$ intervals yields $N_{\mathrm{bad}} \ll n^{\frac{33}{50}} + n^{\frac{4}{5}}\ln n = o(n) < \frac{12}{25}n \le |J''|$ for large $n$, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Er82}
+P. Erd\H{o}s, \emph{Miscellaneous problems in number theory}, Congr.\ Numer.\ (1982), 25--45.
+
+\bibitem{ES75}
+P. Erd\H{o}s and J. L. Selfridge, \emph{The product of consecutive integers is never a power}, Illinois J.\ Math.\ \textbf{19} (1975), no.~2, 292--301.
+
+\bibitem{OpenAI26}
+OpenAI, \emph{The $abc$ conjecture}, preprint, December 11, 2026.
+
+\end{thebibliography}
+
+\end{document}
